@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expectation Suite - {{ name }}</title>
+  <link rel="icon" href="{{ url_for('favicon') }}" type="image/x-icon" />
+
+  <!-- Local CSS vendors -->
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-table/dist/bootstrap-table.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/vendor/forevolve/bootstrap-prefers-dark.css" />
+
+  <style>
+    /* Responsive base font size */
+    html { font-size: clamp(14px, 1.05vw, 16px); }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif; }
+    body { position: relative; }
+
+    .container { padding-top: 50px; }
+    .container-fluid { padding-top: 40px; padding-bottom: 80px; }
+
+    /* Sidebar sticky area that can scroll when long */
+    .sidebar-sticky {
+      position: sticky;
+      top: 80px;
+      max-height: calc(100vh - 90px);
+      overflow: auto;
+      padding-bottom: 12px; /* avoid footer overlap */
+    }
+
+    .ge-section { clear: both; margin-bottom: 30px; padding-bottom: 20px; }
+
+    .popover { max-width: 100%; }
+
+    .ge-navigation-sidebar-link { padding-left: 0.35rem; }
+    .ge-navigation-sidebar-title {
+      font-size: .9rem;
+      text-transform: uppercase;
+      letter-spacing: .05rem;
+      color: #6c757d;
+    }
+
+    .code-snippet {
+      background: #0f1724;
+      border: 1px solid #1f2535;
+      border-radius: .25rem;
+      padding: 1em;
+      font-size: .875rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      color: #f8f9fa;
+    }
+
+    /* ===== Dark theme + colors matched to validation_report ===== */
+    body.bg-dark { background-color: #0d1117 !important; }
+    .navbar-dark { background-color: #0b0d13 !important; }
+
+    .card, .alert {
+      background-color: #101522;
+      color: #f8f9fa;
+      border-color: #1f2535;
+    }
+    .alert-light { background-color: #1a2130; color: #f8f9fa; border-color: #2a3243; }
+    .alert-secondary { background-color: #162030; color: #f8f9fa; border-color: #273246; }
+
+    .table-dark { background-color: #131a26; }
+    .table-dark thead th { background-color: #1f2738; border-color: #2b3448; }
+    .table-dark tbody td { border-color: #1f2736; }
+    .detail-row { background-color: #151d2b !important; }
+
+    .badge-secondary { background-color: #2d3a53; }
+    .table-hover tbody tr:hover { background-color: rgba(255, 255, 255, 0.05); }
+
+    /* Scrollbars like validation_report */
+    .show-scrollbars { overflow: auto; }
+    td .show-scrollbars { max-height: 80vh; }
+    .show-scrollbars::-webkit-scrollbar { -webkit-appearance: none; }
+    .show-scrollbars::-webkit-scrollbar:vertical { width: 11px; }
+    .show-scrollbars::-webkit-scrollbar:horizontal { height: 11px; }
+    .show-scrollbars::-webkit-scrollbar-thumb {
+      border-radius: 8px; border: 2px solid white; background-color: rgba(0, 0, 0, .5);
+    }
+
+    footer {
+      position: fixed;
+      border-top: 1px solid #98989861;
+      bottom: 0; left: 0; right: 0;
+      height: 32px; padding: 4px; font-size: 14px; text-align: right; width: 100%;
+      background: white; z-index: 100000;
+    }
+    footer a { padding-right: 8px; color: #ff6210; font-weight: 600; }
+    footer a:hover { color: #bc490d; text-decoration: underline; }
+
+    @media (prefers-color-scheme: dark) {
+      .table { color: #f1f1f1 !important; background-color: #212529; }
+      .table-bordered { border: #f1f1f1; }
+      .table-hover tbody tr:hover { color: #f1f1f1; background-color: rgba(255,255,255,.075); }
+      .form-control:disabled, .form-control[readonly] { background-color: #343a40; opacity: .8; }
+      .bg-light { background: inherit !important; }
+      .code-snippet { background: #0f1724 !important; color: #f8f9fa; }
+      footer { border-top: 1px solid #ffffff61; background: black; }
+      footer a:hover { color: #ff6210; }
+    }
+  </style>
+</head>
+
+<body class="bg-dark text-light">
+  <!-- Navbar aligned to validation_report -->
+  <nav class="navbar navbar-expand-md navbar-dark sticky-top border-bottom" style="height: 70px">
+    <div class="mr-auto">
+      <div class="nav-scroll d-flex align-items-center">
+        <div class="float-left navbar-brand m-0 h-100">
+          <a href="{{ url_for('index') }}">
+            <img class="NO-CACHE"
+              src="/assets/images/full_logo_dark.png"
+              alt="Great Expectations" style="width: auto; height: 50px" />
+          </a>
+        </div>
+        <ol class="ge-breadcrumbs breadcrumb d-md-inline-flex bg-light ml-2 mr-0 mt-0 mb-0 pt-0 pb-0 d-none d-md-inline-flex">
+          <li class="ge-breadcrumbs-item breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+          <li class="ge-breadcrumbs-item breadcrumb-item"><a href="{{ url_for('index') }}#Expectation-Suites">Expectation Suites</a></li>
+          <li class="ge-breadcrumbs-item breadcrumb-item active" aria-current="page">{{ name }}</li>
+        </ol>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid pt-4 pb-4 pl-5 pr-5">
+    <div class="row">
+      <!-- Left rail -->
+      <div class="col-lg-2 col-md-3 col-sm-12 d-sm-block px-0">
+        <div class="mb-4">
+          <div class="col-12 p-0">
+            <h4>Expectation Suite</h4>
+            <p class="lead">A collection of Expectations defined for batches of data.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-sticky">
+          <div class="card mb-3">
+            <div class="card-header p-2"><strong>Actions</strong></div>
+            <div class="card-body p-3">
+              <div class="mb-2 d-flex justify-content-center">
+                <a class="btn btn-warning" href="https://docs.greatexpectations.io/docs/guides/expectations/" target="_blank" rel="noopener noreferrer">
+                  <i class="fas fa-edit"></i> How to Edit This Suite
+                </a>
+              </div>
+              <div class="mb-0 d-flex justify-content-center">
+                <a class="btn btn-info" href="https://docs.greatexpectations.io/docs/guides/" target="_blank" rel="noopener noreferrer">
+                  Show Walkthrough
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header p-2"><strong>Navigation</strong></div>
+            <div class="card-body py-3 px-2">
+              <nav class="nav flex-column ge-navigation-sidebar ge-navigation-sidebar-content">
+                <span class="ge-navigation-sidebar-title px-2">SECTIONS</span>
+                <a class="nav-link ge-navigation-sidebar-link" href="#suite-overview">Overview</a>
+                {% for section in sections %}
+                  {% if section.title != 'Table-Level Expectations' %}
+                  <a class="nav-link ge-navigation-sidebar-link" href="#{{ section.section_id }}">{{ section.title }}</a>
+                  {% endif %}
+                {% endfor %}
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main content -->
+      <div class="col-md-9 col-lg-10 col-xs-12 pl-md-4 pr-md-3">
+        <div id="suite-overview" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+          <div class="row">
+            <div class="col-12 p-0">
+              <div class="alert alert-secondary">
+                <div><h5 class="m-0">Overview</h5></div>
+              </div>
+            </div>
+
+            <div class="col-12 table-responsive mt-1 p-1">
+              <div><h6 class="m-0">Info</h6></div>
+              <table class="table table-sm table-dark table-bordered mt-2 mb-2">
+                <tbody>
+                  <tr>
+                    <td class="text-muted" style="width: 25%">Expectation Suite Name</td>
+                    <td><div class="show-scrollbars"><code>{{ name }}</code></div></td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted">Great Expectations Version</td>
+                    <td><div class="show-scrollbars"><code>{{ overview.great_expectations_version or 'N/A' }}</code></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {% if overview.table_level_descriptions %}
+            <div class="col-12 table-responsive mt-1 p-1">
+              <div><h6 class="m-0">Table-Level Expectations</h6></div>
+              <ul class="mt-2 list-unstyled ml-3">
+                {% for html in overview.table_level_descriptions %}
+                <li class="mb-2">{% autoescape false %}{{ html }}{% endautoescape %}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+
+            <div class="col-12 table-responsive mt-1 p-1">
+              <div><h6 class="m-0">Notes</h6></div>
+              <div class="mt-2">This Expectation suite currently contains
+                <strong>{{ overview.total_expectations }}</strong> Expectations across
+                <strong>{{ overview.unique_columns }}</strong> columns.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% for section in sections %}
+          {% if section.title != 'Table-Level Expectations' %}
+          <div id="{{ section.section_id }}" class="mb-4">
+            <div class="alert alert-light text-white font-weight-bold py-3 px-3 mb-2">{{ section.title }}</div>
+            <div class="pl-3 suite-bullets">
+              <ul class="pl-4">
+                {% for row in section.rows %}
+                <li class="mb-2">
+                  <span class="font-weight-normal">{% autoescape false %}{{ row.description_html }}{% endautoescape %}</span>
+                  {% if row.quantile_table_html %}
+                  <div class="mt-2">{% autoescape false %}{{ row.quantile_table_html }}{% endautoescape %}</div>
+                  {% endif %}
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Generated dynamically from Great Expectations expectation suite JSON.</span>
+  </footer>
+
+  <!-- JS vendors (local) -->
+  <script src="/assets/vendor/jquery/jquery-3.4.1.min.js"></script>
+  <script src="/assets/vendor/bootstrap/js/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="/assets/vendor/bootstrap/js/bootstrap.min.js"
+    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" />
+
+  <script>
+    // Smooth scroll for left navigation
+    jQuery(function($){
+      $('.ge-navigation-sidebar-link').on('click', function(e){
+        var href = $(this).attr('href') || '';
+        if(href.startsWith('#')){
+          e.preventDefault();
+          var $t = $(href);
+          if($t.length){ $('html, body').animate({scrollTop: $t.offset().top - 80}, 300); }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+    /* Allow horizontal scroll for long breadcrumbs in navbar */
+    .nav-scroll { overflow-x: auto; overflow-y: hidden; white-space: nowrap; }
+    .nav-scroll::-webkit-scrollbar { height: 6px; }
+    .nav-scroll > * { flex: 0 0 auto; }

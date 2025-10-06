@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data documentation compiled by Great Expectations</title>
+  <link rel="icon" href="{{ url_for('favicon') }}" type="image/x-icon" />
+
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-table/dist/bootstrap-table.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" type="text/css"
+    href="/assets/vendor/bootstrap-table/extensions/filter-control/bootstrap-table-filter-control.min.css">
+  <link rel="stylesheet" type="text/css"
+    href="/assets/vendor/datepicker/css/bootstrap-datepicker.min.css">
+  <link rel="stylesheet"
+    href="/assets/vendor/forevolve/bootstrap-prefers-dark.css" />
+
+  <style>
+    body {
+      position: relative;
+    }
+
+    .container {
+      padding-top: 50px;
+    }
+
+    /* Sidebar sticky area that can scroll when long */
+    .sidebar-sticky {
+      position: sticky;
+      top: 80px;
+      max-height: calc(100vh - 90px);
+      overflow: auto;
+      padding-bottom: 12px; /* avoid footer overlap */
+    }
+
+    .ge-section {
+      clear: both;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+    }
+
+    .popover {
+      max-width: 100%;
+    }
+
+    .cooltip {
+      display: inline-block;
+      position: relative;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .cooltip .top {
+      min-width: 200px;
+      top: -6px;
+      left: 50%;
+      transform: translate(-50%, -100%);
+      padding: 10px 20px;
+      color: #FFFFFF;
+      background-color: #222222;
+      font-weight: normal;
+      font-size: 13px;
+      border-radius: 8px;
+      position: absolute;
+      z-index: 99999999 !important;
+      box-sizing: border-box;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    .cooltip:hover .top {
+      display: block;
+      z-index: 99999999 !important;
+    }
+
+    .cooltip .top i {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -12px;
+      width: 24px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    .cooltip .top i::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+      background-color: #222222;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .show-scrollbars {
+      overflow: auto;
+    }
+
+    td .show-scrollbars {
+      max-height: 80vh;
+    }
+
+    .show-scrollbars::-webkit-scrollbar {
+      -webkit-appearance: none;
+    }
+
+    .show-scrollbars::-webkit-scrollbar:vertical {
+      width: 11px;
+    }
+
+    .show-scrollbars::-webkit-scrollbar:horizontal {
+      height: 11px;
+    }
+
+    .show-scrollbars::-webkit-scrollbar-thumb {
+      border-radius: 8px;
+      border: 2px solid white;
+      background-color: rgba(0, 0, 0, .5);
+    }
+
+    footer {
+      position: fixed;
+      border-top: 1px solid #98989861;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 32px;
+      padding: 4px;
+      font-size: 14px;
+      text-align: right;
+      width: 100%;
+      background: white;
+      z-index: 100000;
+    }
+
+    footer a {
+      padding-right: 8px;
+      color: #ff6210;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      color: #bc490d;
+      text-decoration: underline;
+    }
+
+    .code-snippet {
+      background: #0f1724;
+      border: 1px solid #1f2535;
+      border-radius: .25rem;
+      padding: 1em;
+      font-size: .875rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      color: #f8f9fa;
+    }
+
+    .ge-navigation-sidebar-link {
+      padding-left: 0.35rem;
+    }
+
+    .ge-navigation-sidebar-title {
+      font-size: .9rem;
+      text-transform: uppercase;
+      letter-spacing: .05rem;
+      color: #6c757d;
+    }
+
+
+    body.bg-dark {
+      background-color: #0d1117 !important;
+    }
+
+    .navbar-dark {
+      background-color: #0b0d13 !important;
+    }
+
+    .card,
+    .alert {
+      background-color: #101522;
+      color: #f8f9fa;
+      border-color: #1f2535;
+    }
+
+    .alert-light {
+      background-color: #1a2130;
+      color: #f8f9fa;
+      border-color: #2a3243;
+    }
+
+    .alert-secondary {
+      background-color: #162030;
+      color: #f8f9fa;
+      border-color: #273246;
+    }
+
+    .table-dark {
+      background-color: #131a26;
+    }
+
+    .table-dark thead th {
+      background-color: #1f2738;
+      border-color: #2b3448;
+    }
+
+    .table-dark tbody td {
+      border-color: #1f2736;
+    }
+
+    .detail-row {
+      background-color: #151d2b !important;
+    }
+
+    .table-dark .table-danger,
+    .table-dark.table-danger,
+    .detail-row.table-danger {
+      background-color: #2c1a1f !important;
+    }
+
+    .badge-secondary {
+      background-color: #2d3a53;
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .table {
+        color: #f1f1f1 !important;
+        background-color: #212529;
+      }
+
+      .table-bordered {
+        border: #f1f1f1;
+      }
+
+      .table-hover tbody tr:hover {
+        color: #f1f1f1;
+        background-color: rgba(255, 255, 255, .075);
+      }
+
+      .form-control:disabled,
+      .form-control[readonly] {
+        background-color: #343a40;
+        opacity: .8;
+      }
+
+      .bg-light {
+        background: inherit !important;
+      }
+
+      .code-snippet {
+        background: #0f1724 !important;
+        color: #f8f9fa;
+      }
+
+      footer {
+        border-top: 1px solid #ffffff61;
+        background: black;
+      }
+
+      footer a:hover {
+        color: #ff6210;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-dark text-light">
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark sticky-top border-bottom" style="height: 70px">
+    <div class="mr-auto">
+      <div class="nav-scroll d-flex align-items-center">
+        <div class="float-left navbar-brand m-0 h-100">
+          <a href="{{ url_for('index') }}">
+            <img class="NO-CACHE"
+              src="/assets/images/full_logo_dark.png"
+              alt="Great Expectations" style="width: auto; height: 50px" />
+          </a>
+        </div>
+        <ol class="ge-breadcrumbs breadcrumb d-md-inline-flex bg-light ml-2 mr-0 mt-0 mb-0 pt-0 pb-0 d-none d-md-inline-flex">
+          <li class="ge-breadcrumbs-item breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+          <li class="ge-breadcrumbs-item breadcrumb-item"><a href="{{ url_for('index') }}#Validation-Results">Validations</a></li>
+          <li class="ge-breadcrumbs-item breadcrumb-item active" aria-current="page">
+            {{ summary.expectation_suite_name }} / {{ summary.data_asset_name or 'N/A' }} /
+            {{ summary.run_name }} / {{ summary.run_time_label }}
+          </li>
+        </ol>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid pt-4 pb-4 pl-5 pr-5">
+    <div class="row">
+      <div class="col-lg-2 col-md-3 col-sm-12 d-sm-block px-0">
+        <div class="mb-4">
+          <div class="col-12 p-0">
+            <h4>Expectation Validation Result</h4>
+            <p class="lead">Evaluates whether a batch of data matches expectations.</p>
+          </div>
+        </div>
+        <div class="sidebar-sticky">
+          <div class="card mb-3">
+            <div class="card-header p-2">
+              <strong>Actions</strong>
+            </div>
+            <div class="card-body p-3">
+              <div class="mb-2">
+                <p class="card-text col-12 p-0 mb-1">Validation Filter:</p>
+                <div class="d-flex justify-content-center">
+                  <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                    <label class="btn btn-primary active" id="filter-show-all">
+                      <input type="radio" autocomplete="off" checked /> Show All
+                    </label>
+                    <label class="btn btn-primary" id="filter-failed-only">
+                      <input type="radio" autocomplete="off" /> Failed Only
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header p-2">
+              <strong>Navigation</strong>
+            </div>
+            <div class="card-body py-3 px-2">
+              <nav class="nav flex-column ge-navigation-sidebar ge-navigation-sidebar-content">
+                <span class="ge-navigation-sidebar-title px-2">Sections</span>
+                <a class="nav-link ge-navigation-sidebar-link" href="#section-1">Overview</a>
+                <a class="nav-link ge-navigation-sidebar-link" href="#section-2">Batch Details</a>
+                <a class="nav-link ge-navigation-sidebar-link" href="#section-3">Expectation Results</a>
+                {% for subsection in expectation_sections %}
+                <a class="nav-link ge-navigation-sidebar-link ml-3" href="#{{ subsection.section_id }}">{{ subsection.title }}</a>
+                {% endfor %}
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-9 col-lg-10 col-xs-12 pl-md-4 pr-md-3">
+        <div id="section-1" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+          <div class="row">
+            <div class="col-12 p-0">
+              <div class="alert alert-secondary">
+                <div>
+                  <h5 class="m-0">Overview</h5>
+                </div>
+                <div class="mt-2">
+                  <span class="h6">Expectation Suite:</span>
+                  <a href="{{ url_for('index') }}">{{ summary.expectation_suite_name }}</a><br />
+                  Data asset: {{ summary.data_asset_name or 'N/A' }}<br />
+                  <span class="h6">Status:</span>
+                  {% autoescape false %}{{ summary.status_icon }}{% endautoescape %}
+                  {{ summary.status_label }}
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-12 table-responsive mt-1 p-1">
+              <div>
+                <h6 class="m-0">Statistics</h6>
+              </div>
+              <table class="table table-sm mb-0 mt-2">
+                <tbody>
+                  <tr>
+                    <td><div class="show-scrollbars">Evaluated Expectations</div></td>
+                    <td><div class="show-scrollbars">{{ statistics.evaluated_expectations }}</div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="show-scrollbars">Successful Expectations</div></td>
+                    <td><div class="show-scrollbars">{{ statistics.successful_expectations }}</div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="show-scrollbars">Unsuccessful Expectations</div></td>
+                    <td><div class="show-scrollbars">{{ statistics.unsuccessful_expectations }}</div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="show-scrollbars">Success Percent</div></td>
+                    <td>
+                      <div class="show-scrollbars">
+                        {% if statistics.success_percent is not none %}
+                        {{ '%.2f'|format(statistics.success_percent) }}%
+                        {% else %}
+                        N/A
+                        {% endif %}
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col-lg-6 col-12 table-responsive mt-1 p-1">
+              <div>
+                <h6 class="m-0">Run Metadata</h6>
+              </div>
+              <table class="table table-sm mb-0 mt-2">
+                <tbody>
+                  <tr>
+                    <td><div class="show-scrollbars">Run Name</div></td>
+                    <td><div class="show-scrollbars">{{ summary.run_name }}</div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="show-scrollbars">Run Time</div></td>
+                    <td><div class="show-scrollbars">{{ summary.run_time_label }}</div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="show-scrollbars">Checkpoint</div></td>
+                    <td><div class="show-scrollbars">{{ summary.checkpoint_name or 'N/A' }}</div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="show-scrollbars">GE Version</div></td>
+                    <td><div class="show-scrollbars">{{ summary.great_expectations_version or 'N/A' }}</div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="show-scrollbars">JSON Source</div></td>
+                    <td><div class="show-scrollbars"><code>{{ json_path }}</code></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-2" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+          <div class="row">
+            <div class="col-lg-6 col-12 table-responsive mt-1 p-1">
+              <div>
+                <h6 class="m-0">Batch Spec</h6>
+              </div>
+              {% if summary.batch_spec_kv %}
+              <table class="table table-sm table-dark table-bordered mt-2 mb-0">
+                <tbody>
+                  {% for kv in summary.batch_spec_kv %}
+                  <tr>
+                    <td class="text-muted" style="width: 35%">{{ kv.label }}</td>
+                    <td>{% autoescape false %}{{ kv.value_html }}{% endautoescape %}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              {% else %}
+              <div class="mt-2 text-muted">N/A</div>
+              {% endif %}
+            </div>
+            <div class="col-lg-6 col-12 table-responsive mt-1 p-1">
+              <div>
+                <h6 class="m-0">Batch Identifiers</h6>
+              </div>
+              {% if summary.batch_identifiers_kv %}
+              <table class="table table-sm table-dark table-bordered mt-2 mb-0">
+                <tbody>
+                  {% for kv in summary.batch_identifiers_kv %}
+                  <tr>
+                    <td class="text-muted" style="width: 35%">{{ kv.label }}</td>
+                    <td>{% autoescape false %}{{ kv.value_html }}{% endautoescape %}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              {% else %}
+              <div class="mt-2 text-muted">N/A</div>
+              {% endif %}
+              <div class="mt-3">
+                <h6 class="m-0">Batch Markers</h6>
+              </div>
+              {% if summary.batch_markers_kv %}
+              <table class="table table-sm table-dark table-bordered mt-2 mb-0">
+                <tbody>
+                  {% for kv in summary.batch_markers_kv %}
+                  <tr>
+                    <td class="text-muted" style="width: 35%">{{ kv.label }}</td>
+                    <td>{% autoescape false %}{{ kv.value_html }}{% endautoescape %}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              {% else %}
+              <div class="mt-2 text-muted">No batch markers recorded.</div>
+              {% endif %}
+            </div>
+          </div>
+
+          {% if summary.evaluation_parameters_pretty %}
+          <div class="row">
+            <div class="col-12 table-responsive mt-1 p-1">
+              <div>
+                <h6 class="m-0">Evaluation Parameters</h6>
+              </div>
+              <pre class="code-snippet mt-2">{{ summary.evaluation_parameters_pretty }}</pre>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+                                <div id="section-3" class="ge-section container-fluid mb-1 pb-3 pl-sm-3 px-0">
+          <div class="row">
+            <div class="col-12 p-0">
+              <div class="alert alert-secondary">
+                <div>
+                  <h5 class="m-0">Expectation Results</h5>
+                </div>
+                <div class="mt-2">
+                  Detailed outcomes for each expectation evaluated in this validation run.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {% for section in expectation_sections %}
+          <div id="{{ section.section_id }}" class="mb-4">
+            <div class="alert alert-light text-white font-weight-bold  py-3 px-3 mb-2">
+              {{ section.title }}
+            </div>
+            <div class="d-flex justify-content-end mb-2">
+              <input type="search" class="form-control form-control-sm expectation-filter" placeholder="Search" data-target="{{ section.section_id }}" />
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm table-dark table-bordered table-hover mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col" style="width: 12%">Status</th>
+                    <th scope="col">Expectation</th>
+                    <th scope="col" style="width: 28%">Observed Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in section.rows %}
+                  <tr class="data-row{% if row.status_class %} {{ row.status_class }}{% endif %}">
+                    <td class="align-middle text-center">
+                      {% autoescape false %}{{ row.status_icon }}{% endautoescape %}<br />
+                      <small>{{ row.status_label }}</small>
+                    </td>
+                    <td class="align-middle">
+                      <div class="font-weight-semibold">
+                        {% autoescape false %}{{ row.description_html }}{% endautoescape %}
+                      </div>
+                    </td>
+                    <td class="align-middle">
+                      {% if row.observed_quantile_table_html %}
+                        {% autoescape false %}{{ row.observed_quantile_table_html }}{% endautoescape %}
+                      {% else %}
+                        {{ row.observed_summary }}
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% if row.show_details %}
+                  <tr class="detail-row{% if row.status_class %} {{ row.status_class }}{% endif %}">
+                    <td colspan="3">
+                      {% if row.unexpected_detail %}
+                      <div class="text-danger font-weight-bold mb-2">{{ row.unexpected_detail }}</div>
+                      {% endif %}
+                      {% if row.partial_unexpected %}
+                      <div class="mt-2">
+                        <h6>Sampled Unexpected Values</h6>
+                        <div class="table-responsive">
+                          <table class="table table-sm table-dark table-bordered mb-0">
+                            <thead>
+                              <tr>
+                                <th scope="col">Value</th>
+                                <th scope="col" style="width: 25%">Count</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {% for sample in row.partial_unexpected %}
+                              <tr>
+                                <td>{{ sample.value }}</td>
+                                <td>{{ sample.count }}</td>
+                              </tr>
+                              {% endfor %}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      {% endif %}
+                      {% if row.is_success %}
+                      <details class="mt-3">
+                        <summary>Expectation Configuration &amp; Result Payload</summary>
+                        <div class="mt-3">
+                          <h6>Expectation Configuration</h6>
+                          <pre class="code-snippet">{{ row.expectation_config_pretty }}</pre>
+                          <h6 class="mt-3">Result Payload</h6>
+                          <pre class="code-snippet">{{ row.result_payload_pretty }}</pre>
+                        </div>
+                      </details>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endif %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Generated dynamically from Great Expectations validation JSON.</span>
+  </footer>
+
+  <script src="/assets/vendor/jquery/jquery-3.4.1.min.js"></script>
+  <script src="/assets/vendor/bootstrap/js/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="/assets/vendor/bootstrap/js/bootstrap.min.js"
+    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" />
+  <script>
+    jQuery(function ($) {
+      $('#filter-show-all').on('click', function () {
+        $('.data-row, .detail-row').show();
+        $('#filter-show-all').addClass('active');
+        $('#filter-failed-only').removeClass('active');
+      });
+      $('#filter-failed-only').on('click', function () {
+        $('.data-row').each(function () {
+          var $row = $(this);
+          var isFailed = $row.find('small').text().trim().toLowerCase() === 'failed';
+          $row.toggle(isFailed);
+          var $detail = $row.next('.detail-row');
+          if ($detail.length) $detail.toggle(isFailed);
+        });
+        $('#filter-failed-only').addClass('active');
+        $('#filter-show-all').removeClass('active');
+      });
+
+      // Smooth scroll for left navigation
+      $('.ge-navigation-sidebar-link').on('click', function (e) {
+        var href = $(this).attr('href') || '';
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          var $t = $(href);
+          if ($t.length) {
+            $('html, body').animate({ scrollTop: $t.offset().top - 80 }, 300);
+          }
+        }
+      });
+    });
+  </script>
+  <script>
+    jQuery(function ($) {
+      $('.expectation-filter').on('input', function () {
+        const value = (($(this).val() || '') + '').toLowerCase();
+        const target = $(this).data('target');
+        const section = jQuery('#' + target);
+        const rows = section.find('tbody tr.data-row');
+        rows.each(function () {
+          const row = jQuery(this);
+          const match = !value || row.text().toLowerCase().indexOf(value) !== -1;
+          row.toggle(match);
+          const detail = row.next('.detail-row');
+          if (detail.length) {
+            if (match) {
+              detail.show();
+            } else {
+              detail.hide();
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
+    /* Allow horizontal scroll for long breadcrumbs in navbar */
+    .nav-scroll { overflow-x: auto; overflow-y: hidden; white-space: nowrap; }
+    .nav-scroll::-webkit-scrollbar { height: 6px; }
+    .nav-scroll > * { flex: 0 0 auto; }

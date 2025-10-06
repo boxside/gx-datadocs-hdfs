@@ -1,0 +1,262 @@
+[
+  {
+    "etype": "expect_table_row_count_to_be_between",
+    "label": "Row count between",
+    "describe": "row count must be between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": false
+  },
+  {
+    "etype": "expect_column_quantile_values_to_be_between",
+    "label": "Quantiles between (Q1/Median/Q3)",
+    "describe": "quantiles must be within the following value ranges.",
+    "value": ["quantile_ranges", "allow_relative_error"],
+    "has_column": true
+  },
+  {
+    "etype": "expect_table_row_count_to_equal",
+    "label": "Row count equals",
+    "describe": "row count must equal {value}.",
+    "value": ["value"],
+    "has_column": false
+  },
+  {
+    "etype": "expect_table_columns_to_match_set",
+    "label": "Columns must match set",
+    "describe": "table columns must match the configured set.",
+    "value": ["column_set", "exact_match"],
+    "has_column": false,
+    "notes": "exact_match=true agar urutan & isi identik; kalau false hanya memeriksa set"
+  },
+  {
+    "etype": "expect_table_column_count_to_be_between",
+    "label": "Column count between",
+    "describe": "column count must be between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": false
+  },
+  {
+    "etype": "expect_table_column_count_to_equal",
+    "label": "Column count equals",
+    "describe": "column count must equal {value}.",
+    "value": ["value"],
+    "has_column": false
+  },
+
+  {
+    "etype": "expect_column_values_to_not_be_null",
+    "label": "Not null",
+    "describe": "values must never be null.",
+    "value": [],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_be_null",
+    "label": "Is null",
+    "describe": "values must always be null.",
+    "value": [],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_be_in_set",
+    "label": "In set",
+    "describe": "values must be in set: {value_set}.",
+    "value": ["value_set"],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_not_be_in_set",
+    "label": "Not in set",
+    "describe": "values must not be in set: {value_set}.",
+    "value": ["value_set"],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_distinct_values_to_be_in_set",
+    "label": "Distinct values in set",
+    "describe": "distinct values must be in set: {value_set}.",
+    "value": ["value_set"],
+    "has_column": true
+  },
+  {
+    "etype": "expect_column_values_to_match_regex",
+    "label": "Match regex",
+    "describe": "values must match this regular expression: {regex}.",
+    "value": ["regex"],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_not_match_regex",
+    "label": "Not match regex",
+    "describe": "values must not match this regular expression: {regex}.",
+    "value": ["regex"],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_match_regex_list",
+    "label": "Match any regex in list",
+    "describe": "values must match at least one regex from the list.",
+    "value": ["regex_list"],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_not_match_regex_list",
+    "label": "Match none of regex list",
+    "describe": "values must not match any regex in the list.",
+    "value": ["regex_list"],
+    "has_column": true,
+    "mostly": true
+  },
+
+  {
+    "etype": "expect_column_value_lengths_to_be_between",
+    "label": "String length between",
+    "describe": "values must be >= {min_value} and <= {max_value} characters long.",
+    "value": ["min_value", "max_value"],
+    "has_column": true,
+    "mostly": true,
+    "strict_flags": true
+  },
+  {
+    "etype": "expect_column_value_lengths_to_equal",
+    "label": "String length equals",
+    "describe": "values must be exactly {value} characters long.",
+    "value": ["value"],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_not_contain",
+    "label": "Not contain substring",
+    "describe": "values must not contain the substring: {substring}.",
+    "value": ["substring", "mostly"],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_contain",
+    "label": "Contain substring",
+    "describe": "values must contain the substring: {substring}.",
+    "value": ["substring", "mostly"],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_be_in_type_list",
+    "label": "Type in list (broad)",
+    "describe": "values' types must be in list.",
+    "value": ["type_list"],
+    "has_column": true,
+    "notes": "Bersifat broad; untuk lintas-backend gunakan nama tipe umum."
+  },
+
+  {
+    "etype": "expect_column_values_to_be_between",
+    "label": "Value between",
+    "describe": "values must be between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": true,
+    "mostly": true,
+    "strict_flags": true
+  },
+  {
+    "etype": "expect_column_min_to_be_between",
+    "label": "Min between",
+    "describe": "min must be between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": true,
+    "strict_flags": true
+  },
+  {
+    "etype": "expect_column_max_to_be_between",
+    "label": "Max between",
+    "describe": "max must be between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": true,
+    "strict_flags": true
+  },
+  {
+    "etype": "expect_column_mean_to_be_between",
+    "label": "Mean between",
+    "describe": "mean must be between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": true
+  },
+  {
+    "etype": "expect_column_median_to_be_between",
+    "label": "Median between",
+    "describe": "median must be between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": true
+  },
+  {
+    "etype": "expect_column_stdev_to_be_between",
+    "label": "Std dev between",
+    "describe": "stdev must be between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": true
+  },
+
+  {
+    "etype": "expect_column_values_to_be_unique",
+    "label": "Unique (no duplicates)",
+    "describe": "values in the column must be unique.",
+    "value": [],
+    "has_column": true
+  },
+  {
+    "etype": "expect_column_values_to_not_be_unique",
+    "label": "Not unique (has dups)",
+    "describe": "values in the column must contain duplicates.",
+    "value": [],
+    "has_column": true
+  },
+  {
+    "etype": "expect_column_unique_value_count_to_be_between",
+    "label": "Unique value count between",
+    "describe": "unique count must be between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": true
+  },
+  {
+    "etype": "expect_column_proportion_of_unique_values_to_be_between",
+    "label": "Unique proportion between",
+    "describe": "unique proportion must be between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": true
+  },
+
+  {
+    "etype": "expect_column_values_to_be_positive",
+    "label": "Positive values",
+    "describe": "values must be positive.",
+    "value": [],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_be_non_negative",
+    "label": "Non-negative values",
+    "describe": "values must be >= 0.",
+    "value": [],
+    "has_column": true,
+    "mostly": true
+  },
+  {
+    "etype": "expect_column_values_to_be_between_strict",
+    "label": "Value between (strict)",
+    "describe": "values must be strictly between {min_value} and {max_value}.",
+    "value": ["min_value", "max_value"],
+    "has_column": true,
+    "mostly": true,
+    "strict_flags": true,
+    "notes": "Gunakan strict_min/strict_max=true"
+  }
+]

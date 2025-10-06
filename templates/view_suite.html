@@ -1,0 +1,212 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>GX – {{ suite }}</title>
+
+  <!-- Local CSS vendors -->
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-table/dist/bootstrap-table.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/vendor/forevolve/bootstrap-prefers-dark.css" />
+
+  <style>
+    /* ---- Navbar solid & sticky ---- */
+    :root {
+      --nav-h: 70px;
+      /* tinggi navbar kamu */
+      --gap: 12px;
+      /* jarak ekstra */
+    }
+
+    /* Scrollable navbar content like /expectations/ */
+    .nav-scroll { overflow-x: auto; overflow-y: hidden; white-space: nowrap; }
+    .nav-scroll::-webkit-scrollbar { height: 6px; }
+    .nav-scroll > * { flex: 0 0 auto; }
+
+    /* Dark mode override agar tetap solid (tidak transparan) */
+    @media (prefers-color-scheme: dark) {
+      .gx-nav {
+        background-color: #000000 !important;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, .08);
+      }
+    }
+
+    /* ---- Sidebar sticky & scrollable ---- */
+    .sidebar-sticky {
+      position: sticky;
+      top: 80px;
+      /* beri jarak dari navbar */
+      max-height: calc(100vh - 90px);
+      overflow: auto;
+      /* scroll sendiri */
+      padding-bottom: 12px;
+    }
+
+    /* Link style kecil */
+    .linklike {
+      color: #17a2b8;
+      cursor: pointer
+    }
+
+    .editwrap>details>summary {
+      outline: none;
+    }
+
+    .list-group-item a {
+      color: inherit;
+    }
+
+    .card[id] {
+      scroll-margin-top: calc(var(--nav-h) + var(--gap));
+    }
+
+    /* opsional: halus */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* ---- Dark theme colors to match expectation_suite ---- */
+    body.bg-dark { background-color: #0d1117 !important; }
+    .navbar-dark { background-color: #0b0d13 !important; }
+
+    .card, .alert { background-color: #101522; color: #f8f9fa; border-color: #1f2535; }
+    .alert-light { background-color: #1a2130; color: #f8f9fa; border-color: #2a3243; }
+    .alert-secondary { background-color: #162030; color: #f8f9fa; border-color: #273246; }
+
+    .table-dark { background-color: #131a26; }
+    .table-dark thead th { background-color: #1f2738; border-color: #2b3448; }
+    .table-dark tbody td { border-color: #1f2736; }
+    .detail-row { background-color: #151d2b !important; }
+    .badge-secondary { background-color: #2d3a53; }
+    .table-hover tbody tr:hover { background-color: rgba(255, 255, 255, 0.05); }
+
+    /* Scrollbars like other pages */
+    .show-scrollbars { overflow: auto; }
+    td .show-scrollbars { max-height: 80vh; }
+    .show-scrollbars::-webkit-scrollbar { -webkit-appearance: none; }
+    .show-scrollbars::-webkit-scrollbar:vertical { width: 11px; }
+    .show-scrollbars::-webkit-scrollbar:horizontal { height: 11px; }
+    .show-scrollbars::-webkit-scrollbar-thumb { border-radius: 8px; border: 2px solid white; background-color: rgba(0,0,0,.5); }
+
+    /* Code snippets */
+    .code-snippet { background: #0f1724; border: 1px solid #1f2535; border-radius: .25rem; padding: 1em; font-size: .875rem; white-space: pre-wrap; word-break: break-word; margin: 0; color: #f8f9fa; }
+  </style>
+  </head>
+
+<body class="bg-dark text-light">
+
+  <!-- Navbar aligned with /expectations/ route -->
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark sticky-top border-bottom" style="height: 70px">
+    <div class="mr-auto">
+      <div class="nav-scroll d-flex align-items-center">
+        <div class="float-left navbar-brand m-0 h-100">
+          <a href="{{ url_for('index') }}">
+            <img class="NO-CACHE" src="/assets/images/full_logo_dark.png"
+              alt="Great Expectations" style="width: auto; height: 50px" />
+          </a>
+        </div>
+        <ol class="ge-breadcrumbs breadcrumb d-md-inline-flex  bg-transparent ml-2 mr-0 mt-0 mb-0 pt-0 pb-0 d-none d-md-inline-flex">
+          <li class="ge-breadcrumbs-item breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+          <li class="ge-breadcrumbs-item breadcrumb-item"><a href="{{ url_for('index') }}#Expectation-Suites">Expectation Suites</a></li>
+          <li class="ge-breadcrumbs-item breadcrumb-item active" aria-current="page">{{ suite }} (EDITING)</li>
+        </ol>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid pt-4 pb-4 pl-5 pr-5">
+    <div class="row">
+      <!-- SIDEBAR (sticky) -->
+      <div class="col-lg-2 col-md-3 col-sm-12 d-sm-block px-0">
+        <div class="sidebar-sticky">
+          <div class="card mb-3">
+            <div class="card-header p-2"><strong>Columns</strong></div>
+            <ul class="list-group list-group-flush">
+              {{ sidebar_html|safe }}
+            </ul>
+          </div>
+          <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('index') }}">← Back to Data Docs</a>
+        </div>
+      </div>
+
+      <!-- MAIN -->
+      <div class="col-md-9 col-lg-10 col-xs-12 pl-md-4 pr-md-3">
+        <div class="alert alert-secondary">
+          <strong>Suite:</strong> <code>{{ suite }}</code> &nbsp;&nbsp;|&nbsp;&nbsp;
+          <span class="text-muted">File:</span> <code>{{ suite_path }}</code>
+        </div>
+
+        {{ banner|safe }}
+
+        {{ sections_html|safe }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Local JS vendors -->
+  <script src="/assets/vendor/jquery/jquery-3.4.1.min.js"></script>
+  <script src="/assets/vendor/bootstrap/js/popper.min.js" crossorigin="anonymous"></script>
+  <script src="/assets/vendor/bootstrap/js/bootstrap.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    // Search per-section
+    document.querySelectorAll('.card .search').forEach(function (input) {
+      const card = input.closest('.card');
+      const tbody = card ? card.querySelector('tbody') : null;
+      if (!tbody) return;
+      input.addEventListener('input', function () {
+        const q = input.value.toLowerCase();
+        tbody.querySelectorAll('tr').forEach(function (r) {
+          r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+    });
+    const ETYPES = {{ expect_types | tojson | safe }};
+
+  function fieldsFor(etype) {
+    const c = ETYPES.find(x => (x.etype || '') === (etype || ''));
+    return c && Array.isArray(c.value) ? c.value : [];
+  }
+
+  // Isi ulang slot parameter untuk form Add
+  function fillParamSlot(form) {
+    const slot = form.querySelector('.param-slot'); if (!slot) return;
+    slot.innerHTML = '';
+    const etSel = form.querySelector('select[name="etype"]');
+    const etype = etSel ? etSel.value : '';
+
+    const fields = fieldsFor(etype);
+    const need = name => fields.includes(name);
+    const add = name => {
+      const tpl = form.querySelector(`template[data-template="${name}"]`);
+      if (tpl) slot.appendChild(tpl.content.cloneNode(true));
+    };
+
+    if (need('min_value'))  add('min');
+    if (need('max_value'))  add('max');
+    if (need('regex'))      add('regex');
+    if (need('value_set'))  add('inset');
+    if (need('regex_list')) add('regex_list');
+    if (need('type_list'))  add('type_list');
+    if (need('value'))      add('value');
+    if (need('quantile_ranges')) add('quantile_ranges');
+    if (need('column_set')) add('column_set');
+    if (need('mostly'))     add('mostly');
+    if (need('strict_min')) add('strict_min');
+    if (need('strict_max')) add('strict_max');
+    if (need('exact_match')) add('exact_match');
+    if (need('allow_relative_error')) add('allow_relative_error');
+  }
+
+  // Inisialisasi semua add-form
+  document.querySelectorAll('form.add-form').forEach(function (f) {
+    fillParamSlot(f);
+    const sel = f.querySelector('select[name="etype"]');
+    if (sel) sel.addEventListener('change', function(){ fillParamSlot(f); });
+    const details = f.closest('details');
+    if (details) details.addEventListener('toggle', function(){ fillParamSlot(f); });
+  });
+  </script>
+</body>
+
+</html>
